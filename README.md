@@ -167,6 +167,10 @@ which checked them with its own computers:
 - [Only the right people get the funds](https://proofs.leanclient.app/devnet/proofs/f2a6c7f0bed3efff1165623642fd7068ddee155ba8d635181762891c3d5be277)
 - [No funds are ever locked](https://proofs.leanclient.app/devnet/proofs/2e1e02726b4c4997ff0f74111cb405c77360d7806ec7d67d1bd5ec1bac706b1f)
 
+The directory is run by Lean Client, whose token is our treasury token. You do not have to trust it: the
+commands above repeat the check on your own computer. The two pages name an older repository as their source,
+which is no longer public. The same `Model.lean` is in this one.
+
 This check is about the rules only, not about the Rust code. That is the next one.
 
 ### 4. Check the proof of the code

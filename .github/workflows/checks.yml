@@ -1,0 +1,61 @@
+# The checks of the README that run on Linux. The proof of the Rust code needs a Mac.
+name: Checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  program:
+    name: Build, compare and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install Rust and the Solana tools
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal
+          rustup default 1.100.0
+          sh -c "$(curl -sSfL https://release.anza.xyz/v4.1.2/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - name: The build is the recorded devnet file
+        run: |
+          (cd program && cargo build-sbf --arch v3 --tools-version v1.56 -- --features devnet --locked)
+          hash=$(sha256sum program/target/deploy/solo_loan.so | cut -d' ' -f1)
+          echo "$hash"
+          grep -qF "| SHA-256 | \`$hash\` |" deployments/DEVNET.md
+          grep -qxF "$hash" README.md
+          grep -qF "\`$(git rev-parse HEAD:program)\`" deployments/DEVNET.md
+      - name: Tests of the program
+        run: |
+          python3 scripts/token-fixtures.py
+          tests/run-all.sh
+      - name: Samples of the developer guide
+        run: |
+          (cd tests/guide && for d in . client client-new client-nostd hand; do (cd $d && cargo fetch --locked); done)
+          tests/guide/run.sh
+  rules:
+    name: Proof of the rules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl -sSfLO https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan-x86_64-unknown-linux-gnu.tar.gz" | sha256sum --check
+          tar -xzf elan-x86_64-unknown-linux-gnu.tar.gz
+          ./elan-init -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          rm elan-init elan-x86_64-unknown-linux-gnu.tar.gz
+      - run: proof/spec/check.sh

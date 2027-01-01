@@ -1,0 +1,21 @@
+# Build results and downloads
+target/
+.lake/
+artifacts/
+node_modules/
+ledger/
+test-ledger/
+*.so
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+
+# Never commit keys or private settings
+*keypair*
+*wallet*.json
+id.json
+*.key
+*.pem
+.env
+.env.*

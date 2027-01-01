@@ -1,6 +1,6 @@
 //! Strange accounts, strange wallets, strange amounts, strange clocks and rents, and two mistakes at once.
 //!
-//! Every scene asks the owner's two questions: is money ever locked, and do only the right people get it?
+//! Every scene asks the two main questions: are funds ever locked, and do only the right people get them?
 //! Three judges look at every single loan call: the scene itself with exact balances and codes, the
 //! independent answer key (`model.rs`), and `only_the_right_people` in the simplest words.
 //!

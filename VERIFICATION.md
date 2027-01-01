@@ -20,6 +20,8 @@ The [front page](README.md#check-it-yourself) shows the shortest way. This page 
 The two main theorems about the rules are also on the public Lean proof directory, which checked them itself:
 [only the right people get the funds](https://proofs.leanclient.app/devnet/proofs/f2a6c7f0bed3efff1165623642fd7068ddee155ba8d635181762891c3d5be277) and
 [no funds are ever locked](https://proofs.leanclient.app/devnet/proofs/2e1e02726b4c4997ff0f74111cb405c77360d7806ec7d67d1bd5ec1bac706b1f).
+The directory is run by Lean Client, whose token is our treasury token; `proof/spec/check.sh` repeats the check on your own computer.
+The two pages name an older repository as their source, which is no longer public. The same `Model.lean` is in this one.
 They are about the rules only, not about the Rust source or the compiled file. The second one has
 conditions: the maker cancels an open offer, or the lender claims a loan that is not repaid by the deadline; the
 USDC accounts of both people work; the issuer of USDC has not frozen the account of the loan; and if the price of

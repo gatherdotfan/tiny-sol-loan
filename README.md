@@ -167,6 +167,10 @@ which checked them with its own computers:
 - [Only the right people get the funds](https://proofs.leanclient.app/devnet/proofs/f2a6c7f0bed3efff1165623642fd7068ddee155ba8d635181762891c3d5be277)
 - [No funds are ever locked](https://proofs.leanclient.app/devnet/proofs/2e1e02726b4c4997ff0f74111cb405c77360d7806ec7d67d1bd5ec1bac706b1f)
 
+The directory is run by Lean Client, whose token is our treasury token. You do not have to trust it: the
+commands above repeat the check on your own computer. The two pages name an older repository as their source,
+which is no longer public. The same `Model.lean` is in this one.
+
 This check is about the rules only, not about the Rust code. That is the next one.
 
 ### 4. Check the proof of the code
@@ -226,6 +230,7 @@ The last line must be `ALL PASS`. More tests, also with a real validator and a S
 | Reviewers                 | [Design](DESIGN-V2.md)                           | All rules, the state layout and the accepted risks                |
 | Reviewers                 | [Verification](VERIFICATION.md)                  | Everything that was proved and tested, and what was not           |
 | Reviewers of the proofs   | [Proof of the code](proof/code/README.md)        | What is proved about the Rust source, and what is assumed         |
+| Everybody                 | [One code, two networks](deployments/README.md)  | What differs between devnet and mainnet, and where it runs        |
 | Everybody                 | [Devnet record](deployments/DEVNET.md)           | The addresses, the size and the hash of the program on devnet     |
 
 ## What is in this repository
@@ -237,7 +242,7 @@ The last line must be `ALL PASS`. More tests, also with a real validator and a S
 | [proof](proof)               | The Lean proofs about the rules (`spec`) and the Rust source (`code`)    |
 | [tests](tests)               | The tests of the compiled program, of the guide and with a validator     |
 | [scripts](scripts), [fixtures](fixtures) | Get the token programs that the tests load, and a record of Squads on devnet |
-| [deployments](deployments)   | Where the program runs                                                   |
+| [deployments](deployments)   | One code, two networks: where the program runs                           |
 
 Problems: [SECURITY.md](SECURITY.md). Mistakes and ideas: [CONTRIBUTING.md](CONTRIBUTING.md). The code is
 under the [MIT license](LICENSE); the libraries that it uses have their own licenses.

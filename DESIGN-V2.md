@@ -150,45 +150,22 @@ programs and of the network pass through unchanged. Which of several errors come
 
 * USDC mint, mainnet: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v. Devnet:
   4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU.
-* Treasury on devnet: an ordinary wallet, as in the code.
-* Treasury on mainnet: **address still open.** A Squads 2-of-3, withdrawals tested first: the VAULT address, not the multisig account.
-* Exactly two builds, devnet and mainnet. A build must name its network, else it does not compile. No
-  placeholder values. The tests run the devnet build; one test also runs a copy with the mainnet mint and a
-  multisig vault as treasury. The mainnet build does not compile before its treasury is chosen, and then all
-  tests run on it too.
-* The devnet program stays upgradable during testing. Making it immutable is the last devnet step, when
-  testing is finished. Mainnet follows after that.
+* Treasury on devnet: an ordinary wallet, as in the code. On mainnet: not published yet.
+* Exactly two builds from the same source, devnet and mainnet. A build must name its network, else it does
+  not compile. No placeholder values. Only the two lines MINT and TREASURY in `lib.rs` depend on the network.
+  The tests run the devnet build; one test also runs a copy with the mainnet mint and a multisig vault as
+  treasury. The mainnet build does not compile before its treasury is chosen, and then all tests run on it too.
+* When the mainnet treasury is written into the source, the devnet build of that source must still have the
+  SHA-256 e0f6c563c113b039924fe257800e1f214e2d81fa09c65e9ba413c16005fc7a9a. This shows that nothing else
+  was changed, except code marked `mainnet`, which that build leaves out.
 * The build command is `cargo build-sbf --arch v3 --tools-version v1.56 -- --features <network> --locked`.
   Version 1.56 gives the same file as 1.54, byte for byte, and has a repaired linker. Do not use another
   version.
 * `--arch v3` is needed. Since 2026-12-10 mainnet refuses to deploy an older format or to make it immutable
   (SIMD-0500), and it may stop running old formats one day.
-* Write the mainnet treasury on ONE line, in the place of the `compile_error!` line, and do not run
-  `cargo fmt` after that. Then build this final source for devnet: the SHA-256 must still be
-  e0f6c563c113b039924fe257800e1f214e2d81fa09c65e9ba413c16005fc7a9a. This shows that nothing else was
-  changed, except code marked `mainnet`, which this build leaves out. Check by eye that only the two lines
-  MINT and TREASURY are marked so.
-* The test of the compiled file must pass on the very file that is deployed.
-* Use a new program address. If the program changes after its first mainnet deployment, deploy it to
-  another new address instead of upgrading, because receipts of an older build would stay.
-* Before the mainnet program is made immutable, in this order:
-  1. Run all tests on the final file, except `guide/run.sh` and `plant.py`, which are only for devnet. Use a
-     new terminal and first type `export LOAN_TREASURY=ADDRESS`, by hand from the published decision, never
-     copied from `lib.rs`. Set no other LOAN_ variable. `run-all.sh` prints the hash of the file that it
-     tested; it must not be the devnet hash above. `compiled.rs` checks both addresses in it. Then run the
-     tests once more for x86-64, because mainnet uses a faster engine that exists only there. On a Mac, in
-     `tests`, after `run-all.sh`: `rustup target add x86_64-apple-darwin`, then
-     `cargo test --target x86_64-apple-darwin --locked --tests`.
-  2. A second person builds the file and gets the same hash.
-  3. Create the treasury's USDC account, keep some SOL in the treasury, and take SOL and USDC out of it once.
-  4. Deploy, but do not announce the address yet. Dump the program from mainnet: its first bytes, as many as the
-     tested file has, must have the hash of the tested file. After them only zeros may follow.
-  5. With small amounts of your own, run one real loan of each of the four kinds to the end: offered by the
-     borrower or by the lender, with SOL or with USDC borrowed. At least one is repaid and at least one is claimed. Also cancel one offer. The fees must arrive in the treasury.
-  6. Make the program immutable. `solana program show` must print `Authority: none`. Dump it again and
-     compare the hash again. Only then announce the address, the hash and the size of the file.
-  7. The key file of the program address has no power over the program or the loans after that. Decide
-     whether to keep or to delete it.
+* The devnet program stays upgradable during testing. The mainnet program will be made immutable. A changed
+  program gets a new address instead of an upgrade, because receipts of an older build would stay.
+* [deployments](deployments/README.md) has the record of each network.
 
 ## Must always be true
 

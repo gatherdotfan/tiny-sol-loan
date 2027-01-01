@@ -1,8 +1,8 @@
 //! Special cases: stray coins, a USDC account made again, rent changes, tiny amounts, poor payers, broken
 //! token accounts, one person in several roles, front running, unusual wallets, and compute units.
 //!
-//! Every scene asks the owner's two questions. `Scene` keeps books from the sentences of the design, and
-//! after every single call every balance and all 129 bytes of the receipt must be exactly as booked.
+//! Every scene asks the two main questions: are funds ever locked, and do only the right people get them?
+//! `Scene` keeps books from the sentences of the design, and after every single call every balance and all 129 bytes of the receipt must be exactly as booked.
 //! Before a step of `run_after` that cancels, claims or pays something, the same call is tried for the
 //! wrong person: only the right people get money.
 //! Every scene ends in `done`: nothing is left inside, and the list of repairs is exactly the expected

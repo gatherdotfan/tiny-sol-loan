@@ -226,6 +226,7 @@ The last line must be `ALL PASS`. More tests, also with a real validator and a S
 | Reviewers                 | [Design](DESIGN-V2.md)                           | All rules, the state layout and the accepted risks                |
 | Reviewers                 | [Verification](VERIFICATION.md)                  | Everything that was proved and tested, and what was not           |
 | Reviewers of the proofs   | [Proof of the code](proof/code/README.md)        | What is proved about the Rust source, and what is assumed         |
+| Everybody                 | [One code, two networks](deployments/README.md)  | What differs between devnet and mainnet, and where it runs        |
 | Everybody                 | [Devnet record](deployments/DEVNET.md)           | The addresses, the size and the hash of the program on devnet     |
 
 ## What is in this repository
@@ -237,7 +238,7 @@ The last line must be `ALL PASS`. More tests, also with a real validator and a S
 | [proof](proof)               | The Lean proofs about the rules (`spec`) and the Rust source (`code`)    |
 | [tests](tests)               | The tests of the compiled program, of the guide and with a validator     |
 | [scripts](scripts), [fixtures](fixtures) | Get the token programs that the tests load, and a record of Squads on devnet |
-| [deployments](deployments)   | Where the program runs                                                   |
+| [deployments](deployments)   | One code, two networks: where the program runs                           |
 
 Problems: [SECURITY.md](SECURITY.md). Mistakes and ideas: [CONTRIBUTING.md](CONTRIBUTING.md). The code is
 under the [MIT license](LICENSE); the libraries that it uses have their own licenses.

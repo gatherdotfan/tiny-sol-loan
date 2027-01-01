@@ -1,6 +1,6 @@
 import WayOut
 /-!
-# The owner's two questions, answered for the real balances
+# The two main questions, answered for the real balances
 
 `History c l es` (History.lean): `l` are all accounts of the network at some moment after the deployment, `es` is everything that happened so far: any
 calls of this program by anybody, with any data and accounts, on any loans, and between them anything that other people and programs can do.
